@@ -145,5 +145,9 @@ function createAICEOChat() {
   document.body.appendChild(chat);
 }
 
-createAICEOChat();
+if (document.body) {
+  createAICEOChat();
+} else {
+  document.addEventListener("DOMContentLoaded", createAICEOChat);
+}
 })();
