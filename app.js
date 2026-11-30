@@ -85,6 +85,21 @@ renderDepartments();renderAll();
   const form = document.getElementById("ownerLoginForm");
   const message = document.getElementById("loginMessage");
 
+  async function loadDepartments() {
+  const client = window.supabaseClient;
+  const { data, error } = await client
+    .from("departments")
+    .select("name, description")
+    .order("name");
+
+  if (error) {
+    console.error("Departments loading error:", error.message);
+    return;
+  }
+
+  console.log("AI EMPIRE Departments:", data);
+}
+
   form.addEventListener("submit", async function(event) {
     event.preventDefault();
     message.textContent = "Signing in...";
@@ -103,8 +118,10 @@ renderDepartments();renderAll();
     }
 
     overlay.remove();
+     await loadDepartments();
   });
-
+ 
+  
   const { data } = await client.auth.getSession();
 
   if (data.session) {
