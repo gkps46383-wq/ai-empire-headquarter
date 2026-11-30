@@ -129,3 +129,58 @@ renderDepartments();renderAll();
   }
  
 })();
+// AI EMPIRE - AI CEO Chat
+function createAICEOChat() {
+  if (document.getElementById("aiCEOChat")) return;
+
+  const chat = document.createElement("section");
+  chat.id = "aiCEOChat";
+
+  chat.style.cssText =
+    "max-width:850px;margin:30px auto;padding:24px;" +
+    "background:#172033;color:white;border-radius:16px;";
+
+  chat.innerHTML = `
+    <h2>🧠 AI CEO Headquarters</h2>
+    <p>Your Central AI Management Assistant</p>
+
+    <div id="aiCEOResponses"
+      style="background:#0b1020;padding:16px;border-radius:10px;">
+      <p><strong>AI CEO:</strong> Welcome, Founder!</p>
+      <p>How can I assist you today?</p>
+    </div>
+
+    <textarea id="aiCEOMessage"
+      placeholder="Message your AI CEO..."
+      style="width:100%;height:75px;margin-top:15px;
+      padding:12px;box-sizing:border-box;"></textarea>
+
+    <button id="aiCEOSend"
+      style="padding:12px 22px;margin-top:10px;
+      background:#2563eb;color:white;border:0;border-radius:8px;">
+      Send Message
+    </button>
+  `;
+
+  document.body.appendChild(chat);
+
+  document.getElementById("aiCEOSend").onclick = function() {
+    const input = document.getElementById("aiCEOMessage");
+    const responses = document.getElementById("aiCEOResponses");
+
+    if (!input.value.trim()) return;
+
+    const message = document.createElement("p");
+    message.textContent = "Founder: " + input.value;
+    responses.appendChild(message);
+
+    const reply = document.createElement("p");
+    reply.textContent =
+      "AI CEO: Message received. Real AI connection is coming next.";
+    responses.appendChild(reply);
+
+    input.value = "";
+  };
+}
+
+createAICEOChat();
