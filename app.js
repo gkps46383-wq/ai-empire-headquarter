@@ -127,4 +127,23 @@ renderDepartments();renderAll();
   if (data.session) {
     overlay.remove();
   }
+  // AI EMPIRE - AI CEO Chat Interface
+function createAICEOChat() {
+  const chat = document.createElement("section");
+  chat.id = "aiCEOChat";
+
+  chat.innerHTML = `
+    <h2>AI CEO Headquarters</h2>
+    <p>Your central AI management assistant</p>
+    <div id="aiCEOResponses">
+      <p><strong>AI CEO:</strong> Welcome, Founder. How can I assist you today?</p>
+    </div>
+    <textarea id="aiCEOMessage" placeholder="Message your AI CEO..."></textarea>
+    <button id="aiCEOSend">Send Message</button>
+  `;
+
+  document.body.appendChild(chat);
+}
+
+createAICEOChat();
 })();
