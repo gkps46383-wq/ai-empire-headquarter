@@ -127,27 +127,75 @@ renderDepartments();renderAll();
   if (data.session) {
     overlay.remove();
   }
-  // AI EMPIRE - AI CEO Chat Interface
+ // AI EMPIRE - AI CEO Chat Interface
 function createAICEOChat() {
+  if (document.getElementById("aiCEOChat")) return;
+
   const chat = document.createElement("section");
   chat.id = "aiCEOChat";
 
+  chat.style.cssText = `
+    max-width:850px;
+    margin:30px auto;
+    padding:24px;
+    background:#172033;
+    color:white;
+    border:1px solid #334155;
+    border-radius:16px;
+    font-family:Arial,sans-serif;
+  `;
+
   chat.innerHTML = `
-    <h2>AI CEO Headquarters</h2>
-    <p>Your central AI management assistant</p>
-    <div id="aiCEOResponses">
-      <p><strong>AI CEO:</strong> Welcome, Founder. How can I assist you today?</p>
+    <h2>🧠 AI CEO Headquarters</h2>
+    <p>Your Central AI Management Assistant</p>
+
+    <div id="aiCEOResponses"
+      style="background:#0b1020;padding:16px;
+      border-radius:10px;min-height:120px;margin:20px 0;">
+      <p><strong>AI CEO:</strong> Welcome, Founder!
+      How can I assist you today?</p>
     </div>
-    <textarea id="aiCEOMessage" placeholder="Message your AI CEO..."></textarea>
-    <button id="aiCEOSend">Send Message</button>
+
+    <textarea id="aiCEOMessage"
+      placeholder="Message your AI CEO..."
+      style="width:100%;min-height:75px;padding:12px;
+      box-sizing:border-box;border-radius:8px;">
+    </textarea>
+
+    <button id="aiCEOSend"
+      style="margin-top:12px;padding:13px 22px;
+      background:#2563eb;color:white;border:0;
+      border-radius:8px;cursor:pointer;">
+      Send Message
+    </button>
   `;
 
   document.body.appendChild(chat);
+
+  document.getElementById("aiCEOSend")
+    .addEventListener("click", function() {
+      const input = document.getElementById("aiCEOMessage");
+      const responses = document.getElementById("aiCEOResponses");
+      const message = input.value.trim();
+
+      if (!message) return;
+
+      const userMessage = document.createElement("p");
+      userMessage.textContent = "Founder: " + message;
+      responses.appendChild(userMessage);
+
+      const reply = document.createElement("p");
+      reply.textContent =
+        "AI CEO: Your message has been received. Real AI connection is the next step.";
+      responses.appendChild(reply);
+
+      input.value = "";
+    });
 }
 
-if (document.body) {
-  createAICEOChat();
-} else {
+if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", createAICEOChat);
+} else {
+  createAICEOChat();
 }
 })();
