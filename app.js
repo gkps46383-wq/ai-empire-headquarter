@@ -216,11 +216,26 @@ document.getElementById("aiCEOSend").onclick = async function() {
     responses.appendChild(message);
 
     const reply = document.createElement("p");
-    reply.textContent =
-      "AI CEO: Message received. Real AI connection is coming next.";
-    responses.appendChild(reply);
+   fetch("/api/ai-ceo", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ message: input.value })
+})
+.then(response => response.json())
+.then(data => {
+  reply.textContent = data.success
+    ? "AI CEO: " + data.reply
+    : "AI CEO: " + data.message;
+  responses.appendChild(reply);
+})
+.catch(() => {
+  reply.textContent = "AI CEO: Backend connection failed.";
+  responses.appendChild(reply);
+});
 
-    input.value = "";
+input.value = "";
   };
 }
 
