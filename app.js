@@ -152,90 +152,58 @@ function createAICEOChat() {
 
     <textarea id="aiCEOMessage"
       placeholder="Message your AI CEO..."
-      style="width:100%;height:75px;margin-top:15px;
-      padding:12px;box-sizing:border-box;"></textarea>
+      style="width:100%;height:75px;margin-top:15px;padding:12px;box-sizing:border-box;"></textarea>
 
     <button id="aiCEOSend"
-      style="padding:12px 22px;margin-top:10px;
-      background:#2563eb;color:white;border:0;border-radius:8px;">
+      style="padding:12px 22px;margin-top:10px;background:#2563eb;color:white;border:0;border-radius:8px;">
       Send Message
     </button>
   `;
 
   document.body.appendChild(chat);
-document.getElementById("aiCEOSend").onclick = async function() {
-  const input = document.getElementById("aiCEOMessage");
-  const responses = document.getElementById("aiCEOResponses");
-  const button = document.getElementById("aiCEOSend");
 
-  const message = input.value.trim();
-  if (!message) return;
-
-  const userMessage = document.createElement("p");
-  userMessage.textContent = "Founder: " + message;
-  responses.appendChild(userMessage);
-
-  input.value = "";
-  button.disabled = true;
-  button.textContent = "Sending...";
-
-  try {
-    const response = await fetch("/api/ai-ceo", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ message })
-    });
-
-    const data = await response.json();
-
-    const reply = document.createElement("p");
-    reply.textContent = response.ok
-      ? "AI CEO: " + data.reply
-      : "AI CEO: " + (data.message || "Request failed.");
-
-    responses.appendChild(reply);
-
-  } catch (error) {
-    const reply = document.createElement("p");
-    reply.textContent = "AI CEO: Backend connection failed.";
-    responses.appendChild(reply);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Send Message";
-  }
-};
+  document.getElementById("aiCEOSend").onclick = async function() {
     const input = document.getElementById("aiCEOMessage");
     const responses = document.getElementById("aiCEOResponses");
+    const button = document.getElementById("aiCEOSend");
 
-    if (!input.value.trim()) return;
+    const message = input.value.trim();
+    if (!message) return;
 
-    const message = document.createElement("p");
-    message.textContent = "Founder: " + input.value;
-    responses.appendChild(message);
+    const userMessage = document.createElement("p");
+    userMessage.textContent = "Founder: " + message;
+    responses.appendChild(userMessage);
 
-    const reply = document.createElement("p");
-   fetch("/api/ai-ceo", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({ message: input.value })
-})
-.then(response => response.json())
-.then(data => {
-  reply.textContent = data.success
-    ? "AI CEO: " + data.reply
-    : "AI CEO: " + data.message;
-  responses.appendChild(reply);
-})
-.catch(() => {
-  reply.textContent = "AI CEO: Backend connection failed.";
-  responses.appendChild(reply);
-});
+    input.value = "";
+    button.disabled = true;
+    button.textContent = "Sending...";
 
-input.value = "";
+    try {
+      const response = await fetch("/api/ai-ceo", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message })
+      });
+
+      const data = await response.json();
+
+      const reply = document.createElement("p");
+      reply.textContent = response.ok
+        ? "AI CEO: " + data.reply
+        : "AI CEO: " + (data.message || "Request failed.");
+
+      responses.appendChild(reply);
+
+    } catch (error) {
+      const reply = document.createElement("p");
+      reply.textContent = "AI CEO: Backend connection failed.";
+      responses.appendChild(reply);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Send Message";
+    }
   };
 }
 
