@@ -163,8 +163,49 @@ function createAICEOChat() {
   `;
 
   document.body.appendChild(chat);
+document.getElementById("aiCEOSend").onclick = async function() {
+  const input = document.getElementById("aiCEOMessage");
+  const responses = document.getElementById("aiCEOResponses");
+  const button = document.getElementById("aiCEOSend");
 
-  document.getElementById("aiCEOSend").onclick = function() {
+  const message = input.value.trim();
+  if (!message) return;
+
+  const userMessage = document.createElement("p");
+  userMessage.textContent = "Founder: " + message;
+  responses.appendChild(userMessage);
+
+  input.value = "";
+  button.disabled = true;
+  button.textContent = "Sending...";
+
+  try {
+    const response = await fetch("/api/ai-ceo", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+
+    const reply = document.createElement("p");
+    reply.textContent = response.ok
+      ? "AI CEO: " + data.reply
+      : "AI CEO: " + (data.message || "Request failed.");
+
+    responses.appendChild(reply);
+
+  } catch (error) {
+    const reply = document.createElement("p");
+    reply.textContent = "AI CEO: Backend connection failed.";
+    responses.appendChild(reply);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send Message";
+  }
+};
     const input = document.getElementById("aiCEOMessage");
     const responses = document.getElementById("aiCEOResponses");
 
