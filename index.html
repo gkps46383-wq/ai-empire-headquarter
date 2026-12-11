@@ -90,7 +90,49 @@
       </section>
 
       <section class="view" id="view-tasks">
-        <div class="page-intro"><div class="eyebrow">WORK MANAGEMENT</div><h2>Tasks</h2><p>Track requests and decisions across your company.</p></div>
+        
+      <div class="page-intro"><div class="eyebrow">WORK MANAGEMENT</div><h2>Tasks</h2><p>Track requests and decisions across your company.</p></div>
+        <section class="panel">
+  <h3>Create New Task</h3>
+  <form id="taskForm" class="form-grid">
+    <div class="full">
+      <label class="field-label" for="taskTitle">Task Title</label>
+      <input id="taskTitle" required placeholder="Enter task title">
+    </div>
+
+    <div>
+      <label class="field-label" for="taskDepartment">Department</label>
+      <select id="taskDepartment">
+        <option>AI CEO</option>
+        <option>Finance</option>
+        <option>Marketing</option>
+        <option>Human Resources</option>
+        <option>Customer Support</option>
+        <option>Operations</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="field-label" for="taskPriority">Priority</label>
+      <select id="taskPriority">
+        <option>Normal</option>
+        <option>High</option>
+        <option>Low</option>
+      </select>
+    </div>
+
+    <div class="full">
+      <label class="field-label" for="taskDescription">Task Description</label>
+      <textarea id="taskDescription" placeholder="Describe the work..."></textarea>
+    </div>
+
+    <div class="full">
+      <button class="primary-button" type="submit">
+        Create Task +
+      </button>
+    </div>
+  </form>
+</section>
         <div id="taskList" class="stack-list empty-state">No tasks have been submitted yet.</div>
       </section>
 
