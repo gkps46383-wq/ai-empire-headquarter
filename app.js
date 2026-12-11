@@ -31,7 +31,8 @@ function requestCard(r, actions) {
     <article class="request-card">
       <div class="request-head">
         <strong>${escapeHtml(r.department)} · Request ${r.id}</strong>
-        <span class="tag ${r.status === "Approved" ? "approved" : r.status === "Declined" ? "rejected" : ""}">
+        <span class="tag ${r.status === "Approved" ? "approved" :r.status === "Declined" ? "rejected" :
+r.status === "Completed" ? "approved" : "">
           ${escapeHtml(r.status)}
         </span>
       </div>
@@ -52,6 +53,7 @@ function requestCard(r, actions) {
 
       ${actions ? `
         <div class="card-actions" style="margin-top:11px">
+          <button class="secondary-button" data-action="approve" data-id="${r.id}">Approve record</button>
           <button class="secondary-button" data-action="approve" data-id="${r.id}">Approve record</button>
           <button class="danger-button" data-action="decline" data-id="${r.id}">Decline</button>
         </div>
