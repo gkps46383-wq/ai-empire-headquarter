@@ -26,7 +26,39 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 function addRequest(text,department){if(!text.trim())return toast("Please enter a request first.");state.requests.push({id:Date.now(),text:text.trim(),department,status:"Pending approval",createdAt:new Date().toISOString()});saveState();toast("Request saved for your review.");}
 document.getElementById("sendQuickRequest").addEventListener("click",()=>{const input=document.getElementById("quickRequest");addRequest(input.value,document.getElementById("quickDepartment").value);input.value="";});
 function renderDepartments(){document.getElementById("overviewDepartments").innerHTML=departments.map(d=>`<div class="mini-dept"><span>${d.icon}</span><strong>${escapeHtml(d.name)}</strong><small>${escapeHtml(d.short)}</small></div>`).join("");document.getElementById("departmentGrid").innerHTML=departments.map((d,i)=>`<article class="department-card ${i===0?"selected":""}" data-dept-index="${i}"><div class="dept-icon">${d.icon}</div><h3>${escapeHtml(d.name)}</h3><p>${escapeHtml(d.desc)}</p></article>`).join("");document.querySelectorAll("[data-dept-index]").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll("[data-dept-index]").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");const d=departments[Number(card.dataset.deptIndex)];document.getElementById("departmentDetail").innerHTML=`<div class="eyebrow">DEPARTMENT BRIEF</div><h3>${d.icon} ${escapeHtml(d.name)}</h3><p>${escapeHtml(d.detail)}</p>`;}));}
-function requestCard(r,actions){return `<article class="request-card"><div class="request-head"><strong>${escapeHtml(r.department)} · Request ${r.id}</strong><span class="tag ${r.status==="Approved"?"approved":r.status==="Declined"?"rejected":""}">${escapeHtml(r.status)}</span></div><p>${escapeHtml(r.text)}</p><div class="helper">Submitted ${new Date(r.createdAt).toLocaleString()}</div>${actions?`<div class="card-actions" style="margin-top:11px"><button class="secondary-button" data-action="approve" data-id="${r.id}">Approve record</button><button class="danger-button" data-action="decline" data-id="${r.id}">Decline</button></div>`:""}</article>`}
+function requestCard(r, actions) {
+  return `
+    <article class="request-card">
+      <div class="request-head">
+        <strong>${escapeHtml(r.department)} · Request ${r.id}</strong>
+        <span class="tag ${r.status === "Approved" ? "approved" : r.status === "Declined" ? "rejected" : ""}">
+          ${escapeHtml(r.status)}
+        </span>
+      </div>
+
+      <p>${escapeHtml(r.text)}</p>
+
+      <div class="helper">
+        Priority: ${escapeHtml(r.priority || "Normal")}
+      </div>
+
+      <div class="helper">
+        Task ID: ${escapeHtml(String(r.id))}
+      </div>
+
+      <div class="helper">
+        Created: ${new Date(r.createdAt).toLocaleString()}
+      </div>
+
+      ${actions ? `
+        <div class="card-actions" style="margin-top:11px">
+          <button class="secondary-button" data-action="approve" data-id="${r.id}">Approve record</button>
+          <button class="danger-button" data-action="decline" data-id="${r.id}">Decline</button>
+        </div>
+      ` : ""}
+    </article>
+  `;
+}
 function bindRequestActions(){document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{const r=state.requests.find(x=>x.id===Number(b.dataset.id));if(!r)return;r.status=b.dataset.action==="approve"?"Approved":"Declined";saveState();toast(`Request marked ${r.status.toLowerCase()}. No external action was performed.`)}))}
 function renderRequests(){const pending=state.requests.filter(r=>r.status==="Pending approval");document.getElementById("approvalList").innerHTML=pending.length?pending.map(r=>requestCard(r,true)).join():'<div class="empty-state">There are no requests waiting for review.</div>';document.getElementById("taskList").innerHTML=state.requests.length?state.requests.slice().reverse().map(r=>requestCard(r,false)).join():'<div class="empty-state">No tasks have been submitted yet.</div>';const recent=state.requests.slice(-3).reverse();document.getElementById("recentRequests").className=recent.length?"stack-list":"empty-state";document.getElementById("recentRequests").innerHTML=recent.length?recent.map(r=>requestCard(r,false)).join():"No requests yet. Your activity will appear here.";bindRequestActions();}
 function renderBusinesses(){document.getElementById("businessList").className=state.businesses.length?"business-grid":"business-grid empty-state";document.getElementById("businessList").innerHTML=state.businesses.length?state.businesses.map(b=>`<article class="business-card"><div class="eyebrow">BUSINESS UNIT</div><h3>${escapeHtml(b.name)}</h3><span class="tag">${escapeHtml(b.type||"Uncategorized")}</span><p>${escapeHtml(b.notes||"No notes added.")}</p><small class="helper">Added ${new Date(b.createdAt).toLocaleDateString()}</small></article>`).join():"No businesses added yet.";}
