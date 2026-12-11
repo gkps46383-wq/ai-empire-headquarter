@@ -33,6 +33,32 @@ function renderBusinesses(){document.getElementById("businessList").className=st
 function renderMetrics(){const pending=state.requests.filter(r=>r.status==="Pending approval").length;document.getElementById("metricBusinesses").textContent=state.businesses.length;document.getElementById("metricApprovals").textContent=pending;document.getElementById("metricTasks").textContent=state.requests.length;document.getElementById("navPending").textContent=pending;document.getElementById("reportRequests").textContent=state.requests.length;document.getElementById("reportApproved").textContent=state.requests.filter(r=>r.status==="Approved").length;document.getElementById("reportBusinesses").textContent=state.businesses.length;document.getElementById("reportReviewed").textContent=state.requests.filter(r=>r.status!=="Pending approval").length;}
 function renderAll(){renderMetrics();renderRequests();renderBusinesses();}
 document.getElementById("businessForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("businessName").value.trim();if(!name)return;state.businesses.push({id:Date.now(),name,type:document.getElementById("businessType").value.trim(),notes:document.getElementById("businessNotes").value.trim(),createdAt:new Date().toISOString()});e.target.reset();saveState();toast("Business record added.");});
+document.getElementById("taskForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const title = document.getElementById("taskTitle").value.trim();
+  const description = document.getElementById("taskDescription").value.trim();
+  const department = document.getElementById("taskDepartment").value;
+  const priority = document.getElementById("taskPriority").value;
+
+  if (!title) {
+    toast("Please enter a task title.");
+    return;
+  }
+
+  state.requests.push({
+    id: Date.now(),
+    text: title + (description ? "\n" + description : ""),
+    department: department,
+    priority: priority,
+    status: "Pending approval",
+    createdAt: new Date().toISOString()
+  });
+
+  e.target.reset();
+  saveState();
+  toast("Task saved for your approval.");
+});
 function exportBackup(){const blob=new Blob([JSON.stringify({product:"AI Empire Headquarters",version:"1.0",exportedAt:new Date().toISOString(),...state},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ai-empire-backup.json";a.click();URL.revokeObjectURL(url);toast("Backup downloaded.");}
 document.getElementById("exportData").addEventListener("click",exportBackup);document.getElementById("exportSettings").addEventListener("click",exportBackup);
 document.getElementById("clearData").addEventListener("click",()=>{if(confirm("Delete all AI Empire data stored in this browser? Download a backup first if you need it.")){state={requests:[],businesses:[]};saveState();toast("Local workspace data cleared.");}});
