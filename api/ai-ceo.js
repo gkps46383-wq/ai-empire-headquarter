@@ -7,85 +7,25 @@ export default async function handler(req, res) {
   }
 
   try {
-    const message = req.body?.message;
+    const { message } = req.body || {};
 
-    if (
-      typeof message !== "string" ||
-      !message.trim() ||
-      message.length > 3000
-    ) {
+    if (!message || typeof message !== "string") {
       return res.status(400).json({
         success: false,
-        message: "Please enter a valid message."
-      });
-    }
-
-    const apiKey = process.env.GEMINI_API_KEY;
-
-    if (!apiKey) {
-      return res.status(500).json({
-        success: false,
-        message: "Gemini API key is missing."
-      });
-    }
-
-    const geminiResponse = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{
-              text: "You are the AI CEO of AI EMPIRE. Help the Founder with business planning, management and analysis. Be honest and practical. Never claim to have completed an action that you have not completed. Never spend money or take external actions. Always ask the Founder for approval before any real-world action."
-            }]
-          },
-          contents: [{
-            role: "user",
-            parts: [{ text: message.trim() }]
-          }],
-          generationConfig: {
-            maxOutputTokens: 600
-          }
-        })
-      }
-    );
-
-    const data = await geminiResponse.json();
-
-    if (!geminiResponse.ok) {
-      console.error("Gemini error:", data.error?.message);
-
-      return res.status(502).json({
-        success: false,
-        message: "Gemini could not process the request."
-      });
-    }
-
-    const reply = data.candidates?.[0]?.content?.parts
-      ?.map(part => part.text || "")
-      .join("")
-      .trim();
-
-    if (!reply) {
-      return res.status(502).json({
-        success: false,
-        message: "Gemini returned an empty response."
+        message: "Please provide a valid message."
       });
     }
 
     return res.status(200).json({
       success: true,
       department: "AI CEO",
-      reply
+      mode: "Demo",
+      reply:
+        "AI CEO Demo Mode: Your request has been received. " +
+        "No external action has been performed. " +
+        "Founder approval is required before any action."
     });
-
   } catch (error) {
-    console.error("AI CEO error:", error.message);
-
     return res.status(500).json({
       success: false,
       message: "Internal server error."
