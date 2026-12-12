@@ -316,6 +316,28 @@ function getDepartmentWorkPlan(department) {
     createdAt: new Date().toISOString()
   }));
 }
+function createDepartmentTasks(department) {
+  const plans = getDepartmentWorkPlan(department);
+
+  if (!Array.isArray(plans) || plans.length === 0) {
+    toast("No work plan found for this department.");
+    return;
+  }
+
+  plans.forEach(task => {
+    state.requests.push({
+      id: task.id,
+      text: task.title,
+      department: task.department,
+      priority: task.priority,
+      status: "Pending approval",
+      createdAt: task.createdAt
+    });
+  });
+
+  saveState();
+  toast("Department tasks added for Founder approval.");
+}
 function generateCEOWorkSummary() {
   const summary = {};
 
