@@ -331,3 +331,23 @@ function generateCEOWorkSummary() {
     message: "All department work requires Founder approval."
   };
 }
+function validateFounderApproval(task) {
+  if (!task || typeof task !== "object") {
+    return false;
+  }
+
+  if (!task.department || !task.title) {
+    return false;
+  }
+
+  return task.status === "Approved";
+}
+
+function prepareTaskForReview(task) {
+  return {
+    ...task,
+    status: "Pending approval",
+    founderApprovalRequired: true,
+    externalActionPerformed: false
+  };
+}
