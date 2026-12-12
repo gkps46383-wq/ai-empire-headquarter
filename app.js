@@ -277,3 +277,39 @@ function createAICEOChat() {
 }
 
 createAICEOChat();
+const DEPARTMENT_WORKFLOW = {
+  "AI CEO": {
+    tasks: ["Prepare company work plan", "Review department progress"]
+  },
+  "Finance": {
+    tasks: ["Prepare budget plan", "Review income and expenses"]
+  },
+  "Marketing": {
+    tasks: ["Research target audience", "Prepare marketing campaign"]
+  },
+  "Human Resources": {
+    tasks: ["Prepare hiring plan", "Create onboarding checklist"]
+  },
+  "Customer Support": {
+    tasks: ["Organize customer requests", "Prepare support replies"]
+  },
+  "Operations": {
+    tasks: ["Prepare operations checklist", "Review task progress"]
+  }
+};
+
+function getDepartmentWorkPlan(department) {
+  const work = DEPARTMENT_WORKFLOW[department];
+
+  if (!work) {
+    return [];
+  }
+
+  return work.tasks.map(task => ({
+    department,
+    title: task,
+    priority: "Normal",
+    status: "Pending approval",
+    createdAt: new Date().toISOString()
+  }));
+}
