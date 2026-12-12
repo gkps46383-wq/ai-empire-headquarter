@@ -27,12 +27,18 @@ function addRequest(text,department){if(!text.trim())return toast("Please enter 
 document.getElementById("sendQuickRequest").addEventListener("click",()=>{const input=document.getElementById("quickRequest");addRequest(input.value,document.getElementById("quickDepartment").value);input.value="";});
 function renderDepartments(){document.getElementById("overviewDepartments").innerHTML=departments.map(d=>`<div class="mini-dept"><span>${d.icon}</span><strong>${escapeHtml(d.name)}</strong><small>${escapeHtml(d.short)}</small></div>`).join("");document.getElementById("departmentGrid").innerHTML=departments.map((d,i)=>`<article class="department-card ${i===0?"selected":""}" data-dept-index="${i}"><div class="dept-icon">${d.icon}</div><h3>${escapeHtml(d.name)}</h3><p>${escapeHtml(d.desc)}</p></article>`).join("");document.querySelectorAll("[data-dept-index]").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll("[data-dept-index]").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");const d=departments[Number(card.dataset.deptIndex)];document.getElementById("departmentDetail").innerHTML=`<div class="eyebrow">DEPARTMENT BRIEF</div><h3>${d.icon} ${escapeHtml(d.name)}</h3><p>${escapeHtml(d.detail)}</p>`;}));}
 function requestCard(r, actions) {
+  const statusClass =
+    r.status === "Approved" || r.status === "Completed"
+      ? "approved"
+      : r.status === "Declined"
+      ? "rejected"
+      : "";
+
   return `
     <article class="request-card">
       <div class="request-head">
-        <strong>${escapeHtml(r.department)} · Request ${r.id}</strong>
-        <span class="tag ${r.status === "Approved" ? "approved" :r.status === "Declined" ? "rejected" :
-r.status === "Completed" ? "approved" : "">
+        <strong>${escapeHtml(r.department)} · Request ${escapeHtml(String(r.id))}</strong>
+        <span class="tag ${statusClass}">
           ${escapeHtml(r.status)}
         </span>
       </div>
@@ -54,7 +60,7 @@ r.status === "Completed" ? "approved" : "">
       ${actions ? `
         <div class="card-actions" style="margin-top:11px">
           <button class="secondary-button" data-action="approve" data-id="${r.id}">Approve record</button>
-          <button class="secondary-button" data-action="approve" data-id="${r.id}">Approve record</button>
+          <button class="secondary-button" data-action="complete" data-id="${r.id}">Mark Completed</button>
           <button class="danger-button" data-action="decline" data-id="${r.id}">Decline</button>
         </div>
       ` : ""}
