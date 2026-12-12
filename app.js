@@ -305,11 +305,14 @@ function getDepartmentWorkPlan(department) {
     return [];
   }
 
-  return work.tasks.map(task => ({
-    department,
+  return work.tasks.map((task, index) => ({
+    id: Date.now() + index,
+    department: department,
     title: task,
     priority: "Normal",
     status: "Pending approval",
+    founderApprovalRequired: true,
+    externalActionPerformed: false,
     createdAt: new Date().toISOString()
   }));
 }
