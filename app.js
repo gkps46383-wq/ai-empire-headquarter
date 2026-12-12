@@ -313,3 +313,21 @@ function getDepartmentWorkPlan(department) {
     createdAt: new Date().toISOString()
   }));
 }
+function generateCEOWorkSummary() {
+  const summary = {};
+
+  Object.keys(DEPARTMENT_WORKFLOW).forEach(department => {
+    summary[department] = {
+      plannedTasks: DEPARTMENT_WORKFLOW[department].tasks.length,
+      tasks: DEPARTMENT_WORKFLOW[department].tasks,
+      approvalRequired: true
+    };
+  });
+
+  return {
+    company: "AI EMPIRE",
+    generatedAt: new Date().toISOString(),
+    departments: summary,
+    message: "All department work requires Founder approval."
+  };
+}
